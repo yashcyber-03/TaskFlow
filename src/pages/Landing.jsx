@@ -20,7 +20,7 @@ export default function Landing() {
       <div>
         <h1 className="text-6xl font-bold leading-[0.95] tracking-tighter md:text-8xl">From chaos<br />to <span className="shine">flow.</span></h1>
         <p className="mt-6 max-w-md text-lg text-muted">Your deadlines are everywhere. Put them in one calm list and clear it, one tick at a time.</p>
-        <Link className="btn mt-8 inline-block !rounded-full !px-8 !py-4 text-lg shadow-[0_0_40px_#8b5cf688]" to="/register">Start for free</Link>
+        <Link className="btn mt-8 inline-block !rounded-full !px-8 !py-4 text-lg" to="/register">Start for free</Link>
       </div>
       <section aria-label="Try it">
         <p className="mb-3 text-muted" aria-live="polite">{all ? 'All clear. That is what flow feels like.' : `Click the notes to sort the mess (${done.length}/${notes.length})`}</p>
