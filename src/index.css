@@ -1,7 +1,7 @@
 @import "tailwindcss";
-:root { --bg:#101114; --card:#191b20; --text:#f4f4f5; --muted:#9b9ca5; --line:#2a2c33 }
+:root { --accent:#8b5cf6; --bg:#101114; --card:#191b20; --text:#f4f4f5; --muted:#9b9ca5; --line:#2a2c33 }
 :root.light { --bg:#f5f5f7; --card:#fff; --text:#18181b; --muted:#62636b; --line:#e2e2e8 }
-@theme inline { --color-bg:var(--bg); --color-card:var(--card); --color-text:var(--text); --color-muted:var(--muted); --color-line:var(--line); --color-accent:#8b5cf6; --font-sans:Inter,system-ui,sans-serif }
+@theme inline { --color-bg:var(--bg); --color-card:var(--card); --color-text:var(--text); --color-muted:var(--muted); --color-line:var(--line); --color-accent:var(--accent); --font-sans:Inter,system-ui,sans-serif }
 body { @apply bg-bg text-text font-sans }
 .card { @apply rounded-2xl border border-line bg-card p-5 }
 .input { @apply w-full rounded-lg border border-line bg-bg px-3 py-2 outline-none focus:border-accent }
@@ -37,3 +37,5 @@ body { @apply bg-bg text-text font-sans }
   background:repeating-linear-gradient(transparent 0 35px, color-mix(in srgb, var(--text) 7%, transparent) 35px 36px) }
 .glow::after { content:""; position:absolute; top:0; bottom:0; left:max(14px, calc(50% - 600px)); width:2px; background:#f8717166 }
 .shine { color:#a78bfa; padding-bottom:.12em; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14C50 6 130 4 197 10' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% .25em no-repeat }
+.app { --accent:#2563eb }
+:root.light .app { background:#f8fafc }

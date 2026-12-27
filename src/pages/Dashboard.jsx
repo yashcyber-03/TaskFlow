@@ -3,6 +3,7 @@ import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, 
 import { useApp } from '../context/AppContext';
 import { useTasks, day, overdue } from '../hooks/useTasks';
 import WeekChart from '../components/WeekChart';
+import Board from '../components/Board';
 import TaskList from '../components/TaskList';
 import TaskModal from '../components/TaskModal';
 const tip = { background: '#191b20', border: 0, borderRadius: 12, color: '#fff' };
@@ -21,18 +22,19 @@ export default function Dashboard() {
   const hour = new Date().getHours();
   const stats = [['Total tasks', tasks.length, '#8b5cf6', '▦'], ['Completed', done.length, '#34d399', '✓'], ['Pending', tasks.filter(t => t.status === 'Pending').length, '#fbbf24', '◔'], ['Overdue', tasks.filter(overdue).length, '#f472b6', '!']];
   return <div className="space-y-5">
-    <header className="card flex flex-wrap items-center justify-between gap-6 md:p-8">
+    <header className="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 className="text-3xl font-bold">Good {hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}, <span className="capitalize">{user.name.split(' ')[0]}</span></h1>
-        <p className="mt-2 text-muted">{new Date().toLocaleDateString(undefined, { dateStyle: 'full' })}</p>
-        <p className="text-muted">{tasks.length ? `${percent}% done overall. Today you completed ${doneToday} and have ${dueToday} still due.` : 'Your list is empty. Add your first task and start your flow.'}</p>
-        <button className="btn mt-5" onClick={() => setEditing({})}>Add new task</button>
+        <h1 className="text-2xl font-bold">Good {hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}, <span className="capitalize">{user.name.split(' ')[0]}</span></h1>
+        <p className="text-muted">{new Date().toLocaleDateString(undefined, { dateStyle: 'full' })}. Today: {doneToday} completed, {dueToday} due.</p>
       </div>
-      <img src="/desk.svg" alt="" className="mx-auto w-64 md:w-80" />
+      <button className="btn" onClick={() => setEditing({})}>+ Add new task</button>
     </header>
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{stats.map(([label, n, color]) => <div key={label} className="card border-l-4" style={{ borderLeftColor: color }}>
       <p className="text-muted">{label}</p><p className="text-3xl font-bold">{n}</p>
     </div>)}</div>
+    <div><p className="mb-1 text-sm text-muted">{percent}% of tasks completed</p><div className="h-2 rounded-full bg-line"><div className="h-full rounded-full bg-accent transition-all" style={{ width: percent + '%' }} /></div></div>
+    <h2 className="text-xl font-bold">Task board</h2>
+    <Board tasks={tasks} save={save} onEdit={setEditing} remove={remove} />
     <div className="grid gap-4 xl:grid-cols-3">
       <div className="xl:col-span-2"><WeekChart data={week} /></div>
       <Chart title="Tasks by priority" empty={!tasks.length} hint="Add a task to see your priorities.">
