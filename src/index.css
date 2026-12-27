@@ -15,7 +15,6 @@ body { @apply bg-bg text-text font-sans }
 @keyframes draw { from { stroke-dashoffset: 1 } }
 @keyframes leave { to { opacity: 0; visibility: hidden } }
 @media (prefers-reduced-motion:reduce) { .tick { animation: none } }
-.glow { position:absolute; inset:-200px 0 auto 30%; height:700px; background:radial-gradient(closest-side,#8b5cf655,transparent); pointer-events:none; animation:drift 8s ease-in-out infinite alternate }
 .shine { background:linear-gradient(90deg,#8b5cf6,#f472b6,#38bdf8,#8b5cf6) 0 0/300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 6s linear infinite }
 .note { transition:all .6s cubic-bezier(.3,1.4,.5,1) }
 .note:hover { filter:brightness(1.1); z-index:5 }
@@ -23,7 +22,7 @@ body { @apply bg-bg text-text font-sans }
 @keyframes drift { to { transform:translateX(-25%) } }
 @keyframes shine { to { background-position:-300% 0 } }
 @keyframes marquee { to { transform:translateX(-50%) } }
-@media (prefers-reduced-motion:reduce) { .glow,.shine,.marquee { animation:none } .note { transition:none } }
+@media (prefers-reduced-motion:reduce) { .shine,.marquee { animation:none } .note { transition:none } }
 .banner { background:linear-gradient(120deg,#6d28d9,#a855f7,#ec4899,#6d28d9) 0 0/300% 100%; animation:shine 10s linear infinite }
 @media (prefers-reduced-motion:reduce) { .banner { animation:none } }
 ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal }
@@ -35,3 +34,11 @@ body { @apply bg-bg text-text font-sans }
 .pop { animation:pop .3s cubic-bezier(.3,1.4,.5,1) }
 @keyframes pop { from { opacity:0; transform:scale(.85) translateY(20px) } }
 @media (prefers-reduced-motion:reduce) { .pop { animation:none } }
+.glow { position:absolute; top:0; left:0; right:0; height:920px; overflow:hidden; pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb, var(--text) 16%, transparent) 1px, transparent 1.5px); background-size:28px 28px;
+  -webkit-mask-image:linear-gradient(#000 60%, transparent); mask-image:linear-gradient(#000 60%, transparent) }
+.glow::before, .glow::after { content:""; position:absolute; inset:-15%; animation:aurora 12s ease-in-out infinite alternate }
+.glow::before { background:radial-gradient(35% 40% at 20% 30%, #7c3aed66, transparent 70%), radial-gradient(30% 35% at 80% 25%, #ec489955, transparent 70%) }
+.glow::after { background:radial-gradient(35% 35% at 60% 70%, #0ea5e94d, transparent 70%), radial-gradient(25% 30% at 15% 80%, #34d39933, transparent 70%); animation-delay:-6s; animation-direction:alternate-reverse }
+@keyframes aurora { from { transform:translate(-5%,-3%) scale(1) } to { transform:translate(6%,5%) scale(1.15) } }
+@media (prefers-reduced-motion:reduce) { .glow::before, .glow::after { animation:none } }
